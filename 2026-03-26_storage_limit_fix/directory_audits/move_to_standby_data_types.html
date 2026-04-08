@@ -1,0 +1,65 @@
+<table style="border-collapse: collapse; font-family: -apple-system, sans-serif; font-size: 14px;">
+  <thead>
+    <tr style="background-color: #4a86c8; color: white;">
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Data Type</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: right;">Size</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Format</th>
+      <th style="border: 1px solid #ccc; padding: 8px 12px; text-align: left;">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="background-color: #f9f9f9;">
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">Spike-sorted electrophysiology</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">4.3 TB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Binary ephys + Kilosort3/2.5 outputs</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Cambridge Neurotech probes, 30kHz sampling</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">2D/3D pose keypoints</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">523 GB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">HDF5 (.h5)</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">MMPose predictions from 5 camera views, reconstructed into 3D</td>
+    </tr>
+    <tr style="background-color: #f9f9f9;">
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">Video frame metadata</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">108 GB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">CSV</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Per-camera timestamp files for 5-camera sync (triplicated across 3 alignment versions)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">Multi-camera calibration videos</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">94 GB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">JPG frames</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Calibration frames from 5 FLIR cameras</td>
+    </tr>
+    <tr style="background-color: #f9f9f9;">
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">Keypoint-MoSeq outputs</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">53 GB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">NPZ, PCA models, PDFs</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Unsupervised behavioral syllable clustering</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">Pose model training data</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">~180 GB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">JARVIS/DLC/SLEAP labeled datasets</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Training data for keypoint detection networks</td>
+    </tr>
+    <tr style="background-color: #f9f9f9;">
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">Camera calibration parameters</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">~2 GB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">YAML</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Intrinsic/extrinsic camera matrices</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; font-weight: bold;">Ephys-video alignment</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right; font-weight: bold;">28 MB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Metadata</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">Cross-modal synchronization</td>
+    </tr>
+    <tr style="background-color: #e8f0fe; font-weight: bold;">
+      <td style="border: 1px solid #ccc; padding: 8px 12px;">TOTAL</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px; text-align: right;">~5.3 TB</td>
+      <td style="border: 1px solid #ccc; padding: 8px 12px;" colspan="2">Raw behavior videos are NOT in this folder (stored elsewhere)</td>
+    </tr>
+  </tbody>
+</table>

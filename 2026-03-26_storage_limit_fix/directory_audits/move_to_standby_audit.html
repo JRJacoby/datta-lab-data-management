@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: -apple-system, Helvetica Neue, sans-serif; font-size: 14px; line-height: 1.6; color: #333; max-width: 900px; margin: 20px auto; padding: 0 20px; }
+  h1 { font-size: 22px; border-bottom: 2px solid #4a86c8; padding-bottom: 8px; }
+  h2 { font-size: 18px; color: #4a86c8; margin-top: 30px; }
+  h3 { font-size: 15px; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th { background-color: #4a86c8; color: white; padding: 8px 12px; text-align: left; border: 1px solid #ccc; }
+  td { padding: 8px 12px; border: 1px solid #ccc; }
+  tr:nth-child(even) { background-color: #f5f5f5; }
+  code { background-color: #f0f0f0; padding: 2px 5px; border-radius: 3px; font-size: 13px; }
+  pre { background-color: #f0f0f0; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 25px 0; }
+  ul { padding-left: 24px; }
+  li { margin-bottom: 4px; }
+  .note { background-color: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>Storage Audit: <code>/n/groups/datta/tim_sainburg/projects/move_to_standby/</code></h1>
+
+<p>
+<strong>Date:</strong> 2026-03-25<br>
+<strong>Total size:</strong> 5.3 TiB<br>
+<strong>Owner:</strong> Tim Sainburg (tis697, left lab recently)<br>
+<strong>Context:</strong> Folder is titled <code>move_to_standby</code> suggesting it was staged for archival, but lab members held off because Tim may still be finishing a preprint.
+</p>
+
+<hr>
+
+<h2>Directory Structure</h2>
+
+<table>
+  <tr><th>Subdirectory</th><th>Size</th><th>Last Modified</th></tr>
+  <tr><td><code>23-02-24-chronic-pipeline/</code></td><td>5.3 TB</td><td>Jan 2024</td></tr>
+  <tr><td><code>greg_analysis_3_22/</code></td><td>26 MB</td><td>Apr 2022</td></tr>
+</table>
+
+<hr>
+
+<h2>Data Types Present</h2>
+
+<table>
+  <tr>
+    <th>Data Type</th>
+    <th style="text-align: right;">Size</th>
+    <th>Format</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td><strong>Spike-sorted electrophysiology</strong></td>
+    <td style="text-align: right;"><strong>4.3 TB</strong></td>
+    <td>Binary ephys + Kilosort3/2.5 outputs</td>
+    <td>Cambridge Neurotech probes, 30kHz sampling</td>
+  </tr>
+  <tr>
+    <td><strong>2D/3D pose keypoints</strong></td>
+    <td style="text-align: right;"><strong>523 GB</strong></td>
+    <td>HDF5 (.h5)</td>
+    <td>MMPose predictions from 5 camera views, reconstructed into 3D</td>
+  </tr>
+  <tr>
+    <td><strong>Video frame metadata</strong></td>
+    <td style="text-align: right;"><strong>108 GB</strong></td>
+    <td>CSV</td>
+    <td>Per-camera timestamp files for 5-camera sync (triplicated across 3 alignment versions)</td>
+  </tr>
+  <tr>
+    <td><strong>Multi-camera calibration videos</strong></td>
+    <td style="text-align: right;"><strong>94 GB</strong></td>
+    <td>JPG frames</td>
+    <td>Calibration frames from 5 FLIR cameras</td>
+  </tr>
+  <tr>
+    <td><strong>Keypoint-MoSeq outputs</strong></td>
+    <td style="text-align: right;"><strong>53 GB</strong></td>
+    <td>NPZ, PCA models, PDFs</td>
+    <td>Unsupervised behavioral syllable clustering</td>
+  </tr>
+  <tr>
+    <td><strong>Pose model training data</strong></td>
+    <td style="text-align: right;"><strong>~180 GB</strong></td>
+    <td>JARVIS/DLC/SLEAP labeled datasets</td>
+    <td>Training data for keypoint detection networks</td>
+  </tr>
+  <tr>
+    <td><strong>Camera calibration parameters</strong></td>
+    <td style="text-align: right;"><strong>~2 GB</strong></td>
+    <td>YAML</td>
+    <td>Intrinsic/extrinsic camera matrices</td>
+  </tr>
+  <tr>
+    <td><strong>Ephys-video alignment</strong></td>
+    <td style="text-align: right;"><strong>28 MB</strong></td>
+    <td>Metadata</td>
+    <td>Cross-modal synchronization</td>
+  </tr>
+</table>
+
+<div class="note">
+<strong>Note:</strong> Raw behavior videos are NOT in this folder. The pipeline references video stored elsewhere (path includes <code>starling_rec_backup</code>).
+</div>
+
+<hr>
+
+<h2>Projects</h2>
+
+<h3>Project 1: Chronic Multi-Modal Recording Pipeline (5.3 TB)</h3>
+
+<p><strong>What it is:</strong> A complete pipeline for simultaneous multi-camera 3D pose tracking + chronic electrophysiology in freely-behaving mice in a home cage.</p>
+
+<p><strong>Animals:</strong> 4 mice recorded April&ndash;August 2023:</p>
+<ul>
+  <li>MUS_2304_00 (primary subject, 50+ recording sessions)</li>
+  <li>MUS_2307_00</li>
+  <li>MUS_2307_01</li>
+  <li>MUS_2308_00</li>
+</ul>
+
+<p><strong>Hardware:</strong> 5 synchronized FLIR Blackfly cameras (60 fps), Cambridge Neurotech ASSY-236-P-1 probes (64-channel), ultrasonic microphones, Fed3 feeders, Arduino/RPi control stack.</p>
+
+<p><strong>Processing pipeline:</strong></p>
+<pre>
+Raw Video (stored externally)
+  -&gt; MMPose 2D keypoint inference (523 GB output)
+  -&gt; Calibrated 3D reconstruction
+  -&gt; Keypoint-MoSeq dimensionality reduction + behavioral syllable clustering (53 GB)
+
+Raw Ephys
+  -&gt; SpikeInterface preprocessing
+  -&gt; Kilosort3/2.5 spike sorting (4.3 TB output)
+  -&gt; Cross-modal alignment with behavior video
+</pre>
+
+<p><strong>Last activity:</strong> Scripts and notebooks show active work through early 2024 (January&ndash;April 2024).</p>
+
+<h3>Project 2: Greg's Piriform Cortex Analysis (26 MB)</h3>
+
+<p><strong>What it is:</strong> Analysis of someone named Greg's electrophysiology recordings from piriform cortex using Neuropixels probes, plus validation with synthetic MEArec data from someone named Alessio.</p>
+
+<p><strong>Analysis:</strong> Spike extraction &rarr; localization &rarr; drift correction &rarr; nearest-neighbor graphs &rarr; UMAP &rarr; clustering.</p>
+
+<p><strong>Raw data stored elsewhere:</strong> <code>/n/groups/datta/tim_sainburg/datasets/guitchounts_2_22/</code></p>
+
+<p><strong>Last activity:</strong> April 2022. Clearly older, likely completed work.</p>
+
+<hr>
+
+<h2>Scientific Purpose Assessment</h2>
+
+<p><strong>This appears to be a methods/pipeline development project, not a hypothesis-driven experiment.</strong> Key evidence:</p>
+
+<ul>
+  <li><strong>No genotype comparisons.</strong> All animals appear to be standard C57 mice (some BALB/c used only for training pose models). No Cre lines, knockouts, transgenics, or genetic manipulations.</li>
+  <li><strong>No drug or manipulation conditions.</strong> No references to optogenetics, DREADDs, CNO, saline/vehicle controls, or any pharmacological manipulation.</li>
+  <li><strong>No group structure.</strong> The 4 animals are not organized into experimental vs. control groups. They appear to be successive iterations of the same recording setup.</li>
+  <li><strong>The README describes hardware and methods</strong> (camera specs, probe types, acquisition software), not a scientific question.</li>
+  <li><strong>The Keypoint-MoSeq analysis</strong> (the main analytical endpoint) fits 100 behavioral syllable states from continuous pose data &mdash; consistent with a methods demonstration.</li>
+  <li><strong>Paired spike sorting across days</strong> ("merge units over days") &mdash; consistent with demonstrating chronic recording stability.</li>
+</ul>
+
+<p><strong>Best guess:</strong> This supports a preprint about a new chronic recording platform that combines multi-camera 3D pose tracking with chronic electrophysiology, demonstrating the pipeline's ability to capture neural-behavioral correlations during naturalistic behavior over days/weeks. The contribution would be the method itself.</p>
+
+<hr>
+
+<h2>Recommendation</h2>
+
+<p>If Tim's preprint involves a <strong>new chronic recording method</strong> or <strong>combining Keypoint-MoSeq with chronic electrophysiology</strong>, this is almost certainly the supporting data. If his preprint is about a specific biological finding (e.g., a particular circuit or behavior), this data alone likely doesn't support that &mdash; there are no experimental manipulations here, and a separate analysis project would be expected.</p>
+
+<p>The <code>greg_analysis_3_22/</code> folder (26 MB) is old and small &mdash; safe to archive regardless.</p>
+
+<p>The bulk of the 5.3 TB is <strong>processed/derived data</strong> (spike sorting outputs, keypoint predictions), not irreplaceable raw recordings. The raw videos appear to be stored elsewhere. In principle, the processed data could be regenerated from raw data if the pipeline code is preserved, though this would require substantial compute time.</p>
+
+</body>
+</html>

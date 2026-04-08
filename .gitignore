@@ -1,0 +1,16 @@
+# Large output files
+*.db
+*.sqlite
+*.sqlite3
+
+# Results and reports (generated)
+results/
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
